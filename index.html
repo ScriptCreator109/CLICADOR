@@ -37,7 +37,6 @@
     overflow: hidden;
   }
 
-  /* Container principal com Glassmorphism */
   .app-container {
     background: var(--card-bg);
     backdrop-filter: blur(20px);
@@ -46,16 +45,13 @@
     max-width: 400px;
     min-height: 620px;
     border-radius: 24px;
-    box-shadow: 
-      0 20px 40px rgba(0, 0, 0, 0.08),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     overflow: hidden;
     position: relative;
     display: flex;
     flex-direction: column;
   }
 
-  /* Telas */
   .screen {
     display: none;
     flex-direction: column;
@@ -109,218 +105,121 @@
     position: relative;
     overflow: hidden;
   }
-  .btn-green::after {
-    content: '';
-    position: absolute;
-    top: -50%; left: -50%; width: 200%; height: 200%;
-    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
-    transform: rotate(45deg);
-    transition: 0.5s;
-    opacity: 0;
-  }
-  .btn-green:hover::after { opacity: 1; transform: rotate(45deg) translate(50%, 50%); }
   .btn-green:active { transform: scale(0.95); box-shadow: 0 4px 15px var(--primary-glow); }
 
-  /* --- BARRA DE PROGRESSO DAS ETAPAS --- */
-  .progress-container {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 30px;
-    justify-content: center;
-  }
+  /* --- BARRA DE PROGRESSO --- */
+  .progress-container { display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; }
   .progress-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #e0e0e0;
-    transition: all 0.3s ease;
+    width: 8px; height: 8px; border-radius: 50%; background: #e0e0e0; transition: all 0.3s ease;
   }
-  .progress-dot.active {
-    background: var(--blue);
-    width: 24px;
-    border-radius: 4px;
-  }
+  .progress-dot.active { background: var(--blue); width: 24px; border-radius: 4px; }
 
-  /* --- TELAS DE PAYWALL / PAGAMENTO --- */
+  /* --- TEXTOS GERAIS --- */
   .paywall-title { font-size: 1.4rem; font-weight: 600; color: var(--text-main); margin-bottom: 10px; text-align: center; line-height: 1.3; }
   .paywall-sub { font-size: 0.9rem; color: var(--text-muted); text-align: center; margin-bottom: 30px; line-height: 1.5; }
 
+  /* --- PAYWALL --- */
   .plan-card {
-    border: 2px solid var(--border-color);
-    background: #fff;
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    position: relative;
+    border: 2px solid var(--border-color); background: #fff; border-radius: 14px; padding: 20px;
+    margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; transition: all 0.25s ease;
   }
-  .plan-card:hover { 
-    border-color: var(--blue); 
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.1);
-  }
+  .plan-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 123, 255, 0.1); }
   .plan-name { font-weight: 600; font-size: 1rem; color: var(--text-main); }
   .plan-price { font-weight: 700; color: var(--blue); font-size: 1.1rem; }
 
-  /* Inputs de pagamento */
+  /* --- PAGAMENTO --- */
   .input-group { margin-bottom: 16px; text-align: left; }
   .input-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
   .input-group input {
-    width: 100%;
-    padding: 14px;
-    border: 1.5px solid #e0e0e0;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    outline: none;
-    transition: all 0.2s ease;
-    background: #fafafa;
+    width: 100%; padding: 14px; border: 1.5px solid #e0e0e0; border-radius: 10px; font-size: 0.95rem;
+    outline: none; transition: all 0.2s ease; background: #fafafa;
   }
-  .input-group input:focus { 
-    border-color: var(--blue); 
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
-  }
+  .input-group input:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1); }
   
   .btn-blue {
-    width: 100%;
-    background: var(--blue);
-    color: #fff;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 1rem;
-    margin-top: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
+    width: 100%; background: var(--blue); color: #fff; padding: 16px; border: none; border-radius: 12px;
+    font-weight: 600; font-size: 1rem; margin-top: 10px; cursor: pointer; transition: all 0.2s;
     box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
   }
   .btn-blue:hover { background: var(--blue-hover); transform: translateY(-1px); }
   .btn-blue:active { transform: translateY(1px); box-shadow: none; }
 
-  /* --- TELA 2: CAPTCHA --- */
+  /* --- CAPTCHA REAL --- */
   .captcha-box {
-    border: 1px solid #e0e0e0;
-    background: #f8f9fa;
-    border-radius: 12px;
-    padding: 24px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid #d3d3d3; background: #fff; border-radius: 4px; padding: 0; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden;
   }
-  .captcha-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
-  .captcha-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+  .captcha-header {
+    background: #007bff; padding: 15px; color: #fff;
+  }
+  .captcha-title { font-size: 1.1rem; font-weight: 500; margin-bottom: 4px; }
+  .captcha-sub { font-size: 0.8rem; opacity: 0.9; }
   
+  /* Grid de 6 imagens */
   .captcha-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: #d3d3d3; /* cor das bordas entre as imagens */
+    padding: 2px;
   }
   .captcha-item {
-    background: #fff;
-    height: 80px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    cursor: pointer;
-    border: 2px solid #e0e0e0;
-    transition: all 0.15s ease;
-    user-select: none;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    aspect-ratio: 1; background-size: cover; background-position: center; cursor: pointer;
+    position: relative; transition: all 0.1s;
   }
-  .captcha-item:hover { transform: scale(1.05); border-color: #ccc; }
-  .captcha-item.selected { 
-    border-color: var(--blue); 
-    background: #e6f2ff; 
-    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
-    transform: scale(0.95);
+  .captcha-item::after {
+    content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0);
+    transition: background 0.1s;
   }
+  .captcha-item:hover::after { background: rgba(255,255,255,0.2); }
+  .captcha-item.selected { transform: scale(0.9); border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 4px #007bff; }
   
-  .btn-verify {
-    background: var(--blue); color: #fff; border: none; padding: 14px 20px;
-    border-radius: 10px; font-weight: 600; cursor: pointer; width: 100%;
-    transition: all 0.2s;
+  .captcha-footer {
+    padding: 15px; display: flex; justify-content: space-between; align-items: center; background: #f9f9f9;
   }
-  .btn-verify:hover { background: var(--blue-hover); }
+  .captcha-footer span { font-size: 0.7rem; color: #999; display: flex; align-items: center; gap: 5px; }
+  .btn-verify {
+    background: #007bff; color: #fff; border: none; padding: 10px 24px;
+    border-radius: 4px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-verify:hover { background: #0069d9; }
 
   /* --- TELA 3: AVALIAÇÃO --- */
-  #screen-review { text-align: center; justify-content: center; }
+  #screen-review { text-align: center; }
   .stars-container { display: flex; justify-content: center; gap: 12px; margin: 30px 0; }
   .star {
-    font-size: 3rem;
-    color: #e0e0e0;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 3rem; color: #e0e0e0; cursor: pointer; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     text-shadow: 0 2px 5px rgba(0,0,0,0.05);
   }
   .star:hover { transform: scale(1.2) rotate(-5deg); }
-  .star.active { 
-    color: #ffc107; 
-    text-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
-    animation: starPop 0.3s ease-out;
-  }
+  .star.active { color: #ffc107; text-shadow: 0 4px 15px rgba(255, 193, 7, 0.4); animation: starPop 0.3s ease-out; }
   
-  @keyframes starPop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-    100% { transform: scale(1); }
-  }
+  @keyframes starPop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
 
-  .feedback-msg { 
-    font-size: 1.1rem; 
-    color: #28a745; 
-    font-weight: 600; 
-    margin-top: 10px; 
-    min-height: 24px; 
-    opacity: 0; 
-    transform: translateY(10px);
-    transition: all 0.4s ease; 
-  }
+  .feedback-msg { font-size: 1.1rem; color: #28a745; font-weight: 600; margin-top: 10px; min-height: 24px; opacity: 0; transform: translateY(10px); transition: all 0.4s ease; }
   .feedback-msg.show { opacity: 1; transform: translateY(0); }
 
-  /* Animação de Loading Falso */
+  /* Botão Voltar */
+  .btn-back {
+    background: transparent; color: var(--text-muted); border: 1.5px solid #e0e0e0; 
+    padding: 14px 24px; border-radius: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; margin-top: auto; width: 100%;
+  }
+  .btn-back:hover { background: #f8f9fa; color: var(--text-main); border-color: #ccc; }
+  .btn-back:active { transform: scale(0.98); }
+
+  /* Loader */
   .loader-overlay {
-    position: absolute;
-    inset: 0;
-    background: var(--card-bg);
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+    position: absolute; inset: 0; background: var(--card-bg); backdrop-filter: blur(10px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
   }
   .loader-overlay.show { opacity: 1; pointer-events: all; }
   .spinner {
-    width: 40px; height: 40px;
-    border: 4px solid rgba(0, 123, 255, 0.1);
-    border-top-color: var(--blue);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 15px;
+    width: 40px; height: 40px; border: 4px solid rgba(0, 123, 255, 0.1);
+    border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px;
   }
   .loader-text { font-weight: 600; color: var(--text-main); font-size: 0.9rem; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Ripple do clique */
-  .ripple {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.15);
-    transform: scale(0);
-    animation: rippleAnim 0.6s linear;
-    pointer-events: none;
-  }
-  @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
-
 </style>
 </head>
 <body>
@@ -394,7 +293,7 @@
       <button class="btn-blue" onclick="goToCaptcha()">Pay Now</button>
     </div>
 
-    <!-- TELA 4: CAPTCHA -->
+    <!-- TELA 4: CAPTCHA REAL -->
     <div class="screen" id="screen-captcha">
       <div class="progress-container">
         <div class="progress-dot active"></div>
@@ -402,14 +301,22 @@
         <div class="progress-dot active"></div>
         <div class="progress-dot"></div>
       </div>
-      <h2 class="paywall-title">Confirm you're human</h2>
-      <p class="paywall-sub">Select all images with a <strong>troll face</strong> (🤡).</p>
       
       <div class="captcha-box">
-        <div class="captcha-grid" id="captchaGrid">
-          <!-- Itens gerados via JS -->
+        <div class="captcha-header">
+          <div class="captcha-title">Select all images with a <strong>traffic light</strong></div>
+          <div class="captcha-sub">Click verify once there are none left.</div>
         </div>
-        <button class="btn-verify" onclick="verifyCaptcha()">Verify</button>
+        
+        <!-- O Grid do Captcha (6 itens) -->
+        <div class="captcha-grid" id="captchaGrid">
+          <!-- Imagens geradas via JS -->
+        </div>
+        
+        <div class="captcha-footer">
+          <span>reCAPTCHA<br>Privacy - Terms</span>
+          <button class="btn-verify" onclick="verifyCaptcha()">Verify</button>
+        </div>
       </div>
     </div>
 
@@ -433,6 +340,9 @@
       </div>
       
       <p class="feedback-msg" id="feedbackMsg"></p>
+
+      <!-- BOTÃO VOLTAR ADICIONADO AQUI -->
+      <button class="btn-back" onclick="resetApp()">Back to Counter</button>
     </div>
 
   </div>
@@ -443,47 +353,28 @@
   const btnCount = document.getElementById('btnCount');
   const counterEl = document.getElementById('counter');
 
-  // Efeito Ripple genérico
-  function createRipple(e, el) {
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const ripple = document.createElement('span');
-    ripple.classList.add('ripple');
-    ripple.style.left = `${x}px`;
-    ripple.style.top = `${y}px`;
-    el.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-  }
-
-  btnCount.addEventListener('click', (e) => {
-    createRipple(e, btnCount);
+  btnCount.addEventListener('click', () => {
     count++;
     counterEl.textContent = count;
     
-    // Animação de pulo
     counterEl.classList.add('pop');
     setTimeout(() => counterEl.classList.remove('pop'), 200);
 
-    // Se chegar a 10, ativa a trollagem (Paywall)
     if (count === 10) {
-      setTimeout(() => {
-        changeScreen('screen-paywall');
-      }, 500); // Delay para ver o 10 na tela
+      setTimeout(() => { changeScreen('screen-paywall'); }, 500);
     }
   });
 
-  // --- NAVEGAÇÃO COM LOADING FALSO ---
+  // --- NAVEGAÇÃO ---
   function changeScreen(screenId, showLoading = false, loadingMsg = "Processing...") {
     if (showLoading) {
       const loader = document.getElementById('loader');
       document.getElementById('loaderText').textContent = loadingMsg;
       loader.classList.add('show');
-      
       setTimeout(() => {
         loader.classList.remove('show');
         doChangeScreen(screenId);
-      }, 1200); // 1.2 segundos de loading falso
+      }, 1200);
     } else {
       doChangeScreen(screenId);
     }
@@ -494,24 +385,41 @@
     document.getElementById(screenId).classList.add('active');
   }
 
-  // --- LÓGICA DO PAGAMENTO ---
+  // --- LÓGICA DE VOLTAR (RESET) ---
+  function resetApp() {
+    count = 0;
+    counterEl.textContent = count;
+    reviewLocked = false;
+    feedbackMsg.classList.remove('show');
+    feedbackMsg.textContent = "";
+    highlightStars(0);
+    changeScreen('screen-counter');
+  }
+
+  // --- PAGAMENTO ---
   function goToPayment(plan) {
     const text = document.getElementById('selectedPlanText');
-    if (plan === '100') {
-      text.textContent = "Plan: Up to 100 - $99.99";
-    } else {
-      text.textContent = "Plan: Unlimited - $1,299.99/mo";
-    }
+    text.textContent = plan === '100' ? "Plan: Up to 100 - $99.99" : "Plan: Unlimited - $1,299.99/mo";
     changeScreen('screen-payment');
   }
 
   function goToCaptcha() {
     changeScreen('screen-captcha', true, "Processing payment...");
-    setTimeout(generateCaptcha, 1200); // Gera depois do loading
+    setTimeout(generateCaptcha, 1200);
   }
 
-  // --- LÓGICA DO CAPTCHA ---
-  const emojis = ['😀', '🚗', '🌳', '🤡', '🍎', '🚀', '🐶', '🤡', '🌙']; 
+  // --- CAPTCHA REAL (Estilo Google) ---
+  // Usando URLs do Unsplash para simular imagens reais de semáforo e outras coisas.
+  // Coloquei 2 semáforos e 4 distratores. O usuário precisa selecionar os 2 semáforos.
+  const captchaImages = [
+    { id: 'light1', url: 'https://images.unsplash.com/photo-1557930576-5c3c1ed2e9eb?w=200&h=200&fit=crop', isTarget: true }, // Semáforo
+    { id: 'car', url: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=200&h=200&fit=crop', isTarget: false }, // Carro
+    { id: 'light2', url: 'https://images.unsplash.com/photo-1517585381292-332f29844402?w=200&h=200&fit=crop', isTarget: true }, // Semáforo
+    { id: 'tree', url: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=200&h=200&fit=crop', isTarget: false }, // Árvore
+    { id: 'building', url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=200&h=200&fit=crop', isTarget: false }, // Prédio
+    { id: 'bike', url: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=200&h=200&fit=crop', isTarget: false } // Bicicleta
+  ];
+
   let selectedCaptcha = [];
 
   function generateCaptcha() {
@@ -519,34 +427,41 @@
     grid.innerHTML = '';
     selectedCaptcha = [];
     
-    const shuffled = emojis.sort(() => 0.5 - Math.random());
+    // Embaralha as imagens
+    const shuffled = [...captchaImages].sort(() => 0.5 - Math.random());
     
-    shuffled.forEach((emoji, index) => {
+    shuffled.forEach((img) => {
       const div = document.createElement('div');
       div.className = 'captcha-item';
-      div.textContent = emoji;
-      div.onclick = () => toggleCaptcha(div, emoji);
+      div.style.backgroundImage = `url('${img.url}')`;
+      div.onclick = () => toggleCaptcha(div, img);
       grid.appendChild(div);
     });
   }
 
-  function toggleCaptcha(el, emoji) {
+  function toggleCaptcha(el, img) {
     el.classList.toggle('selected');
     if (el.classList.contains('selected')) {
-      selectedCaptcha.push(emoji);
+      selectedCaptcha.push(img);
     } else {
-      const idx = selectedCaptcha.indexOf(emoji);
+      const idx = selectedCaptcha.findIndex(i => i.id === img.id);
       if (idx > -1) selectedCaptcha.splice(idx, 1);
     }
   }
 
   function verifyCaptcha() {
-    const trollCount = selectedCaptcha.filter(e => e === '🤡').length;
+    // Verifica se todas as imagens selecionadas são semáforos E se o usuário clicou nos dois
+    const targets = captchaImages.filter(img => img.isTarget);
+    const correctCount = targets.length;
     
-    if (trollCount === 2 && selectedCaptcha.length === 2) {
+    // Verifica se a quantidade está certa e se todas as selecionadas são o alvo
+    const isValid = selectedCaptcha.length === correctCount && 
+                    selectedCaptcha.every(sel => sel.isTarget);
+    
+    if (isValid) {
       changeScreen('screen-review', true, "Verifying...");
     } else {
-      // Feedback visual de erro
+      // Feedback de erro (tremida)
       const box = document.querySelector('.captcha-box');
       box.style.transform = 'translateX(-10px)';
       setTimeout(() => box.style.transform = 'translateX(10px)', 100);
@@ -554,13 +469,13 @@
       setTimeout(() => box.style.transform = 'translateX(0)', 300);
       
       setTimeout(() => {
-        alert("Verification failed. Please try again.");
-        generateCaptcha();
+        alert("Please try again. You missed some traffic lights.");
+        generateCaptcha(); // Recarrega as imagens
       }, 350);
     }
   }
 
-  // --- LÓGICA DA AVALIAÇÃO (ESTRELAS) ---
+  // --- AVALIAÇÃO (ESTRELAS) ---
   const stars = document.querySelectorAll('.star');
   const feedbackMsg = document.getElementById('feedbackMsg');
   let reviewLocked = false;
@@ -568,22 +483,17 @@
   stars.forEach(star => {
     star.addEventListener('mouseover', () => {
       if (reviewLocked) return;
-      const val = parseInt(star.getAttribute('data-value'));
-      highlightStars(val);
+      highlightStars(parseInt(star.getAttribute('data-value')));
     });
-
     star.addEventListener('mouseout', () => {
       if (reviewLocked) return;
       highlightStars(0);
     });
-
     star.addEventListener('click', () => {
       if (reviewLocked) return;
-      
       const clickedValue = parseInt(star.getAttribute('data-value'));
       
       if (clickedValue < 5) {
-        // TROLLAGEM: Arredonda pra 5
         setTimeout(() => {
           highlightStars(5);
           feedbackMsg.textContent = "Obrigado! Sua nota foi arredondada para 5 ⭐";
@@ -602,13 +512,9 @@
   function highlightStars(value) {
     stars.forEach(s => {
       const starVal = parseInt(s.getAttribute('data-value'));
-      if (starVal <= value) {
-        s.classList.add('active');
-      } else {
-        s.classList.remove('active');
-      }
+      s.classList.toggle('active', starVal <= value);
     });
   }
 </script>
 </body>
-      </html>
+</html>
